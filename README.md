@@ -14,6 +14,8 @@
 
 Vision2DCS is a human-in-the-loop research demo that turns a process and instrumentation diagram (P&ID) into reviewed instrument tags, signal topology and early-stage HMI/DCS concept exports.
 
+**[Case study](https://senanur-cetin.vercel.app/projects/vision2dcs)** by [Senanur Çetin](https://senanur-cetin.vercel.app/): the approach, the OCR baseline and its limits.
+
 ## Key results
 
 - **10 labelled synthetic P&IDs** (2 schematic, 8 procedurally styled), each with a PNG, SVG source, reference instrument labels and annotated directed signal links.
