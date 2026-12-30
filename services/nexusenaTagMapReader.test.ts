@@ -41,6 +41,13 @@ describe('read-only NEXUSENA Tag Map v1 input boundary', () => {
     expect(parseNexusenaTagMapV1(standard)).toEqual(generated());
   });
 
+  it('reads files exported under the previous schema id and never writes that id again', () => {
+    const legacy = { ...generated(), schema: 'nexus.industrial.tag-map.v1' };
+    const parsed = parseNexusenaTagMapV1(JSON.stringify(legacy));
+    expect(parsed).toEqual(generated());
+    expect(serializeNexusenaTagMapV1(parsed)).toContain('"schema": "nexusena.industrial.tag-map.v1"');
+  });
+
   it('refuses forged schema, mode, origin and unsupported fields', () => {
     const base = generated();
     for (const invalid of [

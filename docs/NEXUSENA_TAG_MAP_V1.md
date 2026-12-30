@@ -6,7 +6,7 @@ This document specifies the **first conceptual read-only tag-map contract** for 
 
 ```json
 {
-  "schema": "nexus.industrial.tag-map.v1",
+  "schema": "nexusena.industrial.tag-map.v1",
   "version": 1,
   "mode": "read-only",
   "evidence": "local-human-reviewed-concept",
@@ -27,6 +27,8 @@ This document specifies the **first conceptual read-only tag-map contract** for 
   ]
 }
 ```
+
+Files exported before the brand rename use the schema id `nexus.industrial.tag-map.v1`. The contract is the same, and both readers still accept them.
 
 ## Compatibility limits (matched to Ops-Copilot v1)
 

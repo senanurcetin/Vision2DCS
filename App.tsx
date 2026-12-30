@@ -422,7 +422,7 @@ const App: React.FC = () => {
                       if (!currentProject || conceptExportDisabled) return;
                       try {
                         const contract = buildReviewedTagMap(currentProject, new Date().toISOString());
-                        downloadText(serializeNexusenaTagMapV1(contract), 'nexus-tag-map-v1.json', 'application/json');
+                        downloadText(serializeNexusenaTagMapV1(contract), 'nexusena-tag-map-v1.json', 'application/json');
                       } catch (error) {
                         setErrorMessage(error instanceof Error ? error.message : 'Tag-map export failed.');
                       }

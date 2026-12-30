@@ -1,6 +1,6 @@
 import { canonicalizeTag, isValidIsaTag } from './tagParser';
 import type { NexusenaTagMapV1 } from './nexusenaTagMap';
-import { NEXUS_TAG_MAP_SCHEMA } from './nexusenaTagMap';
+import { LEGACY_TAG_MAP_SCHEMA, NEXUSENA_TAG_MAP_SCHEMA } from './nexusenaTagMap';
 
 /**
  * An independent read-only parser for an exported NEXUSENA tag-map artifact.
@@ -29,7 +29,8 @@ const utcTimestamp = (value: unknown): value is string =>
 
 export const validateNexusenaTagMapV1 = (value: unknown): NexusenaTagMapV1 => {
   if (!record(value) || !exactKeys(value, ['schema', 'version', 'mode', 'evidence', 'generatedAt', 'source', 'tags']) ||
-      value.schema !== NEXUS_TAG_MAP_SCHEMA || value.version !== 1 ||
+      (value.schema !== NEXUSENA_TAG_MAP_SCHEMA && value.schema !== LEGACY_TAG_MAP_SCHEMA) ||
+      value.version !== 1 ||
       value.mode !== 'read-only' || value.evidence !== 'local-human-reviewed-concept' ||
       !utcTimestamp(value.generatedAt)) {
     throw new Error('Unsupported or malformed read-only NEXUSENA Tag Map v1 envelope.');
@@ -63,7 +64,7 @@ export const validateNexusenaTagMapV1 = (value: unknown): NexusenaTagMapV1 => {
   if (new TextEncoder().encode(JSON.stringify(value)).byteLength > MAX_NEXUSENA_TAG_MAP_BYTES) {
     throw new Error('NEXUSENA Tag Map exceeds the 1 MiB limit.');
   }
-  return value as unknown as NexusenaTagMapV1;
+  return { ...value, schema: NEXUSENA_TAG_MAP_SCHEMA } as unknown as NexusenaTagMapV1;
 };
 
 export const parseNexusenaTagMapV1 = (json: string): NexusenaTagMapV1 => {
@@ -86,8 +87,7 @@ export const parseNexusenaTagMapV1 = (json: string): NexusenaTagMapV1 => {
  * formatting; never offer a contract that the receiver will reject.
  */
 export const serializeNexusenaTagMapV1 = (value: NexusenaTagMapV1): string => {
-  validateNexusenaTagMapV1(value);
-  const text = JSON.stringify(value, null, 2) + '\n';
+  const text = JSON.stringify(validateNexusenaTagMapV1(value), null, 2) + '\n';
   if (new TextEncoder().encode(text).byteLength > MAX_NEXUSENA_TAG_MAP_BYTES) {
     throw new Error('Formatted NEXUSENA Tag Map v1 exceeds the 1 MiB receiver limit.');
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AnalysisProject, Instrument } from '../types';
-import { buildReviewedTagMap, NEXUS_TAG_MAP_SCHEMA } from './nexusenaTagMap';
+import { buildReviewedTagMap, NEXUSENA_TAG_MAP_SCHEMA } from './nexusenaTagMap';
 
 const tag = (id: string, tagName: string, changes: Partial<Instrument> = {}): Instrument => ({
   id, tagName, equipmentType: 'Transmitter', signalType: 'AI',
@@ -24,7 +24,7 @@ describe('NEXUSENA tag-map schema v1', () => {
     ]);
     const snapshot = structuredClone(input);
     const result = buildReviewedTagMap(input, '2026-10-17T10:00:00.000Z');
-    expect(result.schema).toBe(NEXUS_TAG_MAP_SCHEMA);
+    expect(result.schema).toBe(NEXUSENA_TAG_MAP_SCHEMA);
     expect(result.version).toBe(1);
     expect(result.mode).toBe('read-only');
     expect(result.evidence).toBe('local-human-reviewed-concept');

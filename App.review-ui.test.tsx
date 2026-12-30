@@ -116,7 +116,7 @@ describe('instrument review/export DOM acceptance', () => {
     await act(async () => button('NEXUSENA TAG MAP').click());
     expect(harness.downloadText).toHaveBeenCalledTimes(1);
     const [body, filename, mime] = harness.downloadText.mock.calls[0];
-    expect(filename).toBe('nexus-tag-map-v1.json');
+    expect(filename).toBe('nexusena-tag-map-v1.json');
     expect(mime).toBe('application/json');
     expect(JSON.parse(body)).toMatchObject({
       mode: 'read-only',
