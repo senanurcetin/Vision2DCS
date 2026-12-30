@@ -23,7 +23,7 @@ Vision2DCS is a human-in-the-loop research demo that turns a process and instrum
 
 ## Demo
 
-[**Try the offline demo**](https://vision2dcs-nexus-demo.vercel.app/). No API key or account is needed. Select **Explore sample project** or **Explore tank-level study**; both start unreviewed and make no AI calls.
+[**Try the offline demo**](https://vision2dcs-nexusena-demo.vercel.app/). No API key or account is needed. Select **Explore sample project** or **Explore tank-level study**; both start unreviewed and make no AI calls.
 
 ![NEXUSENA Vision2DCS workspace running a synthetic P&ID in Chromium](docs/assets/nexusena-workspace-desktop.png)
 
