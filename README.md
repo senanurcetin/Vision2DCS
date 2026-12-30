@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/nexus-official-midnight.svg" alt="NEXUS visual identity" width="250" />
+<img src="docs/assets/nexusena-official-midnight.svg" alt="NEXUSENA visual identity" width="250" />
 
 # Vision2DCS
 
@@ -25,9 +25,9 @@ Vision2DCS is a human-in-the-loop research demo that turns a process and instrum
 
 [**Try the offline demo**](https://vision2dcs-nexus-demo.vercel.app/). No API key or account is needed. Select **Explore sample project** or **Explore tank-level study**; both start unreviewed and make no AI calls.
 
-![NEXUS Vision2DCS workspace running a synthetic P&ID in Chromium](docs/assets/nexus-workspace-desktop.png)
+![NEXUSENA Vision2DCS workspace running a synthetic P&ID in Chromium](docs/assets/nexusena-workspace-desktop.png)
 
-<sub>Offline synthetic flow-control exercise in Chromium. [Mobile view](docs/assets/nexus-workspace-mobile.png).</sub>
+<sub>Offline synthetic flow-control exercise in Chromium. [Mobile view](docs/assets/nexusena-workspace-mobile.png).</sub>
 
 ## Quick start
 
@@ -64,13 +64,13 @@ npm run build
 | **Training Lab** | Local cause/effect examples: tank high-level and reactor low-flow alarms, acknowledgement, sensor-fault UNKNOWN state and reset logic |
 | **Research Evidence** | Read-only view of your own source-hashed v1/v2 evaluation JSON; per-drawing precision/recall/F1 and macro/micro summaries |
 | **Scan Stress** | Seeded speckle noise and paper-mask occlusions on a local drawing, with before/after pixel SHA-256 hashes and a generated PNG |
-| **Concept Exports** | Siemens PCS 7 CSV, ABB 800xA XML, directed signal-links CSV and NEXUS Tag Map v1 JSON, generated from reviewed tags only |
+| **Concept Exports** | Siemens PCS 7 CSV, ABB 800xA XML, directed signal-links CSV and NEXUSENA Tag Map v1 JSON, generated from reviewed tags only |
 
 Projects with unknown or invalid classifications or critical graph errors cannot generate exports.
 
 | Declared signal topology | Alarm training | Seeded scan perturbations |
 |---|---|---|
-| ![React Flow topology of the offline P&ID with declared cyan signal lines](docs/assets/nexus-hmi-topology.png) | ![Local tank-level teaching alarm at the synthetic trip condition](docs/assets/nexus-training-lab.png) | ![Seeded grayscale speckle and paper-mask noise on a local synthetic drawing](docs/assets/nexus-scan-stress.png) |
+| ![React Flow topology of the offline P&ID with declared cyan signal lines](docs/assets/nexusena-hmi-topology.png) | ![Local tank-level teaching alarm at the synthetic trip condition](docs/assets/nexusena-training-lab.png) | ![Seeded grayscale speckle and paper-mask noise on a local synthetic drawing](docs/assets/nexusena-scan-stress.png) |
 
 ## Evaluation
 
@@ -108,7 +108,7 @@ The operator token stays in tab memory; the server validates it before accepting
 ## Architecture
 
 ```text
-App.tsx + components/ + hooks/    NEXUS UI, local state, review and experiments
+App.tsx + components/ + hooks/    NEXUSENA UI, local state, review and experiments
 services/                         Tag/graph contracts, OT-Sentinel, exports, simulation
 server/                           Guarded model endpoints and server-only Gemini key
 eval/ + samples/                  Synthetic reference drawings, scoring, OCR baseline
@@ -126,8 +126,8 @@ docs/                             Research notes, demo acceptance and data contr
 | [Research Evidence](docs/RESEARCH_EVIDENCE.md) | Synthetic corpus, OCR baseline, scoring methodology and open questions |
 | [Demo Evidence Matrix](docs/DEMO_EVIDENCE_MATRIX.md) | Features linked to tests and GitHub Actions runs |
 | [Offline Demo Acceptance](docs/DEMO_ACCEPTANCE.md) | Step-by-step offline, research and browser checks |
-| [NEXUS Tag Map v1](docs/NEXUS_TAG_MAP_V1.md) | Read-only JSON contract and local review rules |
-| [NEXUS brand identity](docs/NEXUS_BRAND.md) | SVG source, palette and accessible use |
+| [NEXUSENA Tag Map v1](docs/NEXUSENA_TAG_MAP_V1.md) | Read-only JSON contract and local review rules |
+| [NEXUSENA brand identity](docs/NEXUSENA_BRAND.md) | SVG source, palette and accessible use |
 | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) | Development practices, security reporting |
 
 ## Limitations

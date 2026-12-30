@@ -4,7 +4,7 @@ import { conceptExportBlockers } from './conceptExportGate';
 import { isStoredInstrument } from './projectStore';
 import { runSentinelAudit } from './otSentinelService';
 
-describe('unprivileged offline NEXUS demonstration', () => {
+describe('unprivileged offline NEXUSENA demonstration', () => {
   it('supplies five valid distinct synthetic instrumentation drafts with no review claims', () => {
     const rows = createSyntheticDemoInstruments();
     expect(rows.map(row => row.tagName)).toEqual([

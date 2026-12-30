@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AnalysisProject, Instrument } from '../types';
-import { buildReviewedTagMap, NEXUS_TAG_MAP_SCHEMA } from './nexusTagMap';
+import { buildReviewedTagMap, NEXUS_TAG_MAP_SCHEMA } from './nexusenaTagMap';
 
 const tag = (id: string, tagName: string, changes: Partial<Instrument> = {}): Instrument => ({
   id, tagName, equipmentType: 'Transmitter', signalType: 'AI',
@@ -16,7 +16,7 @@ const project = (instruments: Instrument[]): AnalysisProject => ({
   instruments,
 });
 
-describe('NEXUS tag-map schema v1', () => {
+describe('NEXUSENA tag-map schema v1', () => {
   it('exports stable sorted reviewed rows without drawings, secrets, cost or model confidence', () => {
     const input = project([
       tag('2', 'TT-102', { brand: 'Private Supplier', estimatedCost: 1000000 }),

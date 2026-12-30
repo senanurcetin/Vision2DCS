@@ -1,4 +1,4 @@
-# NEXUS Vision2DCS — Offline Demo Acceptance
+# NEXUSENA Vision2DCS — Offline Demo Acceptance
 
 For claim-level evidence and current scientific limits, see [DEMO_EVIDENCE_MATRIX.md](DEMO_EVIDENCE_MATRIX.md).
 
@@ -36,7 +36,7 @@ GitHub Actions CI enforces the locked build, typecheck, tests, reference preflig
    **Not estimated**, with a **Partial estimate** warning for missing costs.
 5. Confirm concept exports cannot run while any row lacks explicit local review;
    review tags manually, then export conceptual Siemens CSV, ABB XML and the
-   read-only NEXUS Tag Map v1 JSON.
+   read-only NEXUSENA Tag Map v1 JSON.
 6. Confirm the JSON tag-map is at most 1 MiB **as downloaded**, contains no
    credentials or drawing payload, and fails closed on invalid or duplicate tags.
 7. Import a deliberately malformed backup; the original projects must remain
@@ -68,7 +68,7 @@ Demo PRs require exact-head validation before merge. Never interpret these softw
 
 ## Public demo UX and deployment environment
 
-The public static NEXUS Vercel demo (`vision2dcs-nexus-demo`) builds with
+The public static NEXUSENA Vercel demo (`vision2dcs-nexus-demo`) builds with
 `VITE_VISION2DCS_PUBLIC_DEMO=true` for production and preview deployments.
 This is a public non-secret build flag; it hides inoperative Gemini token,
 upload-to-AI and digital-twin actions on a frontend-only host. It does not
@@ -83,7 +83,7 @@ The project reducer refuses duplicate IDs rather than overwriting an earlier
 engineering project. Browser-generated project, demo and manual-row IDs carry
 fresh random entropy and a monotonically increasing local suffix. Deleting the
 selected project selects the next available project instead of showing a blank
-workspace. The NEXUS readiness panel reports explicitly reviewed instrument
+workspace. The NEXUSENA readiness panel reports explicitly reviewed instrument
 coverage and critical versus advisory heuristic findings; green/eligible output
 **never** implies certified engineering or signed approval.
 
@@ -97,7 +97,7 @@ undo history unchanged. No automatic cascade deletes other signal definitions.
 
 ## Distinct research exercises
 
-The live NEXUS demo offers two independent synthetic engineering exercises:
+The live NEXUSENA demo offers two independent synthetic engineering exercises:
 `flow-control-loop` (FT-101 → FIC-101 → FCV-101) and `tank-level`
 (LT-201 → LIC-201 → LV-201). The remaining instruments have no invented
 signal edges. Both use source-controlled reference drawings, explicit labels,

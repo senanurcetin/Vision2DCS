@@ -13,8 +13,8 @@ import { normalizeInstrument } from './services/normalizeInstruments';
 import { assertProjectBackupBytes, parseProjectBackup, serializeProject } from './services/projectBackup';
 import { runSentinelAudit } from './services/otSentinelService';
 import { conceptExportBlockers } from './services/conceptExportGate';
-import { buildReviewedTagMap } from './services/nexusTagMap';
-import { serializeNexusTagMapV1 } from './services/nexusTagMapReader';
+import { buildReviewedTagMap } from './services/nexusenaTagMap';
+import { serializeNexusenaTagMapV1 } from './services/nexusenaTagMapReader';
 import { applyInstrumentUpdate } from './services/reviewState';
 import { prepareImage, validateImageFile } from './services/imageUpload';
 import { useProjects } from './hooks/useProjects';
@@ -200,22 +200,22 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="nexus-app flex h-full min-h-0 flex-col bg-slate-950">
-      <header className="nexus-app-header relative z-50 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 backdrop-blur-md sm:px-6">
+    <div className="nexusena-app flex h-full min-h-0 flex-col bg-slate-950">
+      <header className="nexusena-app-header relative z-50 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 backdrop-blur-md sm:px-6">
         <div className="flex items-center gap-4">
           <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} aria-label="Toggle project history" aria-expanded={isSidebarOpen} aria-controls="project-history-sidebar" className="p-2 hover:bg-slate-800 rounded-lg text-slate-400">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
           <div className="flex items-center gap-3">
-            <div className="nexus-brand-mark flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20"><img src="/nexus-x.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" /></div>
+            <div className="nexusena-brand-mark flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20"><img src="/nexusena-x.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" /></div>
             <div>
-              <div className="flex items-center gap-3"><img src="/nexus-wordmark.svg" alt="NEXUS" className="h-9 w-24 object-contain" /><span aria-hidden="true" className="h-8 w-px bg-slate-600/80" /><div><h1 className="font-bold text-base leading-tight text-white sm:text-lg">Vision2DCS</h1><p className="text-[10px] font-bold uppercase tracking-widest text-cyan-200/70">Engineering concept studio</p></div></div>
+              <div className="flex items-center gap-3"><img src="/nexusena-wordmark.svg" alt="NEXUSENA" className="h-9 w-24 object-contain" /><span aria-hidden="true" className="h-8 w-px bg-slate-600/80" /><div><h1 className="font-bold text-base leading-tight text-white sm:text-lg">Vision2DCS</h1><p className="text-[10px] font-bold uppercase tracking-widest text-cyan-200/70">Engineering concept studio</p></div></div>
             </div>
           </div>
         </div>
 
         <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:gap-4">
-          <div className="nexus-view-switch flex flex-wrap rounded-lg bg-slate-800 p-1">
+          <div className="nexusena-view-switch flex flex-wrap rounded-lg bg-slate-800 p-1">
             <button onClick={() => setLeftPanelView('image')} className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${leftPanelView === 'image' ? 'bg-slate-700 text-white shadow' : 'text-slate-500 hover:text-slate-300'}`}>P&ID View</button>
             <button onClick={() => setLeftPanelView('draft_hmi')} className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${leftPanelView === 'draft_hmi' ? 'bg-slate-700 text-white shadow' : 'text-slate-500 hover:text-slate-300'}`}>HMI Topology</button>
             {currentProject?.digitalTwinUrl && <button onClick={() => setLeftPanelView('twin')} className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${leftPanelView === 'twin' ? 'bg-slate-700 text-white shadow' : 'text-slate-500 hover:text-slate-300'}`}>Digital Twin</button>}
@@ -253,7 +253,7 @@ const App: React.FC = () => {
             )}
           </div>
           <input type="file" ref={fileInputRef} onChange={handleFileUpload} className="hidden" accept="image/jpeg,image/png,image/webp" />
-          <button disabled={!aiAccessConfigured || isAnalyzing} title={!aiAccessConfigured ? 'Set an operator AI access token first' : 'Analyze a P&ID drawing'} onClick={() => fileInputRef.current?.click()} className="nexus-primary-action rounded-full px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
+          <button disabled={!aiAccessConfigured || isAnalyzing} title={!aiAccessConfigured ? 'Set an operator AI access token first' : 'Analyze a P&ID drawing'} onClick={() => fileInputRef.current?.click()} className="nexusena-primary-action rounded-full px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
             Process Diagram
           </button>
             </>
@@ -338,14 +338,14 @@ const App: React.FC = () => {
                 <section aria-label="Demo welcome" className="relative flex min-h-full items-center justify-center p-5 sm:p-10">
                   <div className="w-full max-w-xl rounded-3xl border border-cyan-400/20 bg-slate-900/85 px-6 py-9 text-center shadow-2xl sm:px-10 sm:py-12">
                     <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-400/10">
-                      <img src="/nexus-x.svg" alt="" aria-hidden="true" className="h-11 w-11" />
+                      <img src="/nexusena-x.svg" alt="" aria-hidden="true" className="h-11 w-11" />
                     </div>
-                    <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-300">NEXUS · Engineering concept studio</p>
+                    <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-300">NEXUSENA · Engineering concept studio</p>
                     <h2 className="mb-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Explore a P&amp;ID engineering workflow</h2>
                     <p className="mx-auto mb-7 max-w-md text-sm leading-relaxed text-slate-300">
                       Open a synthetic reactor-feed diagram with five editable instrument tags, topology and audit views. No real plant data or AI key required.
                     </p>
-                    <button type="button" onClick={() => loadSyntheticDemo('flow-control-loop')} className="nexus-primary-action rounded-full px-6 py-3 text-sm font-bold text-slate-950 shadow-lg transition-transform hover:scale-[1.02]">
+                    <button type="button" onClick={() => loadSyntheticDemo('flow-control-loop')} className="nexusena-primary-action rounded-full px-6 py-3 text-sm font-bold text-slate-950 shadow-lg transition-transform hover:scale-[1.02]">
                       Explore sample project
                     </button>
                     <button type="button" onClick={() => loadSyntheticDemo('tank-level')} className="ml-0 mt-3 rounded-full border border-indigo-400/35 bg-indigo-500/10 px-6 py-3 text-sm font-semibold text-indigo-100 hover:bg-indigo-500/20 sm:ml-3 sm:mt-0">
@@ -392,14 +392,14 @@ const App: React.FC = () => {
           </div>}
         </div>
 
-        <div className="nexus-engineering-panel z-20 flex min-h-[420px] w-full shrink-0 flex-col bg-slate-900 shadow-2xl lg:min-h-0 lg:w-1/2 lg:shrink">
+        <div className="nexusena-engineering-panel z-20 flex min-h-[420px] w-full shrink-0 flex-col bg-slate-900 shadow-2xl lg:min-h-0 lg:w-1/2 lg:shrink">
            <div className="p-6 border-b border-slate-800 bg-slate-900/50">
-              <div className="flex justify-between items-center mb-6">
+              <div className="flex flex-wrap gap-3 justify-between items-center mb-6">
                 <div>
                   <h3 className="text-white font-bold">{currentProject?.name || 'Project Editor'}</h3>
                   <p className="text-[10px] text-slate-500 font-bold uppercase">{currentProject?.instruments.length || 0} Extraction Nodes</p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button disabled={conceptExportDisabled} title={exportBlockers[0] ?? 'Unverified Siemens-style concept export'} onClick={() => { if (!conceptExportDisabled && currentProject) downloadSiemensCSV(currentProject.instruments, currentProject.name); }} className="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed">SIEMENS PCS7</button>
                   <button disabled={conceptExportDisabled} title={exportBlockers[0] ?? 'Unverified ABB-style concept export'} onClick={() => { if (!conceptExportDisabled && currentProject) downloadABBXML(currentProject.instruments, currentProject.name); }} className="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed">ABB 800xA</button>
                   <button type="button"
@@ -417,19 +417,19 @@ const App: React.FC = () => {
                   >SIGNAL LINKS CSV</button>
                   <button
                     disabled={conceptExportDisabled}
-                    title={exportBlockers[0] ?? 'Offline read-only human-reviewed NEXUS contract'}
+                    title={exportBlockers[0] ?? 'Offline read-only human-reviewed NEXUSENA contract'}
                     onClick={() => {
                       if (!currentProject || conceptExportDisabled) return;
                       try {
                         const contract = buildReviewedTagMap(currentProject, new Date().toISOString());
-                        downloadText(serializeNexusTagMapV1(contract), 'nexus-tag-map-v1.json', 'application/json');
+                        downloadText(serializeNexusenaTagMapV1(contract), 'nexus-tag-map-v1.json', 'application/json');
                       } catch (error) {
                         setErrorMessage(error instanceof Error ? error.message : 'Tag-map export failed.');
                       }
                     }}
                     className="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-[10px] font-bold text-cyan-400 hover:text-cyan-200 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    NEXUS TAG MAP
+                    NEXUSENA TAG MAP
                   </button>
                 </div>
               </div>

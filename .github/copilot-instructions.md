@@ -28,4 +28,4 @@ Vision2DCS is a TypeScript/React/Vite prototype that extracts instrumentation co
 - Avoid unrelated modifications to GitHub Actions, README, branding assets, screenshots or other workstreams. Update these when the user's task **explicitly requires** documentation, visual or CI maintenance, keeping evidence and link integrity intact.
 - When preparing a PR, document exact tests actually run, observed outcomes, caveats and remaining unknowns. Do not auto-merge.
 
-- Preserve the NEXUS offline `Training Lab`, `Research Evidence` and `Scan Stress` modules as **educational, local-only** features; never add PLC I/O, certified interlocks, external plant image fetching or fabricated AI validation.
+- Preserve the NEXUSENA offline `Training Lab`, `Research Evidence` and `Scan Stress` modules as **educational, local-only** features; never add PLC I/O, certified interlocks, external plant image fetching or fabricated AI validation.

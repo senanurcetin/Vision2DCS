@@ -27,11 +27,11 @@ try {
   if (await page.locator('table tbody tr').count() !== 5) {
     throw new Error('README screenshots require the actual five-row bundled synthetic exercise.');
   }
-  await page.screenshot({ path: output + '/nexus-workspace-desktop.png', animations: 'disabled' });
+  await page.screenshot({ path: output + '/nexusena-workspace-desktop.png', animations: 'disabled' });
 
   await page.getByRole('button', { name: 'HMI Topology' }).click();
   await page.getByText('Declared directed link').waitFor({ state: 'visible' });
-  await page.screenshot({ path: output + '/nexus-hmi-topology.png', animations: 'disabled' });
+  await page.screenshot({ path: output + '/nexusena-hmi-topology.png', animations: 'disabled' });
   await page.getByRole('button', { name: 'P&ID View' }).click();
 
   await page.getByRole('button', { name: 'Training Lab' }).click();
@@ -40,17 +40,17 @@ try {
   await level.focus();
   await level.press('End');
   await training.getByText('TRIP', { exact: true }).waitFor({ state: 'visible' });
-  await page.screenshot({ path: output + '/nexus-training-lab.png', animations: 'disabled' });
+  await page.screenshot({ path: output + '/nexusena-training-lab.png', animations: 'disabled' });
 
   await page.getByRole('button', { name: 'Scan Stress' }).click();
   await page.getByLabel('Stressed image SHA-256').waitFor({ state: 'visible' });
-  await page.screenshot({ path: output + '/nexus-scan-stress.png', animations: 'disabled' });
+  await page.screenshot({ path: output + '/nexusena-scan-stress.png', animations: 'disabled' });
 
   await page.getByRole('button', { name: 'Tag Management' }).click();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: output + '/nexus-workspace-mobile.png', animations: 'disabled' });
+  await page.screenshot({ path: output + '/nexusena-workspace-mobile.png', animations: 'disabled' });
   if (apiCalls.length) throw new Error('A synthetic screenshot capture contacted a model API.');
-  console.log('Captured genuine NEXUS Chromium desktop, HMI, training, scan-stress and mobile views; zero /api calls.');
+  console.log('Captured genuine NEXUSENA Chromium desktop, HMI, training, scan-stress and mobile views; zero /api calls.');
 } finally {
   await browser.close();
 }

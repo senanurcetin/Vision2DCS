@@ -49,7 +49,7 @@ The GitHub Actions workflows provide additional Linux Chromium smoke checks in b
 - `services/`: domain logic, canonical tags, graph checks, exports, pure synthetic simulators.
 - `server/`: guarded API entrypoints, configuration, model SDK and server-only secrets.
 - `eval/`, `samples/`: image preflight, scoring, Tesseract baseline, experiment provenance and fixtures.
-- `docs/`: engineering constraints, scientific and demo evidence, NEXUS visual identity.
+- `docs/`: engineering constraints, scientific and demo evidence, NEXUSENA visual identity.
 
 ### Security and review invariants
 
