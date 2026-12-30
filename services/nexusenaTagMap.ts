@@ -2,7 +2,9 @@ import type { AnalysisProject } from '../types';
 import { canonicalizeTag } from './tagParser';
 import { conceptExportBlockers } from './conceptExportGate';
 
-export const NEXUS_TAG_MAP_SCHEMA = 'nexus.industrial.tag-map.v1';
+export const NEXUSENA_TAG_MAP_SCHEMA = 'nexusena.industrial.tag-map.v1';
+// Files exported before the brand rename carry this id. Read only, never written.
+export const LEGACY_TAG_MAP_SCHEMA = 'nexus.industrial.tag-map.v1';
 
 // Must match the independently validating Ops-Copilot v1 consumer contract.
 // No automatic cross-app transfer is performed by this exporter.
@@ -13,7 +15,7 @@ const UNSAFE_TEXT = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\
 
 
 export interface NexusenaTagMapV1 {
-  schema: typeof NEXUS_TAG_MAP_SCHEMA;
+  schema: typeof NEXUSENA_TAG_MAP_SCHEMA;
   version: 1;
   mode: 'read-only';
   evidence: 'local-human-reviewed-concept';
@@ -65,7 +67,7 @@ export function buildReviewedTagMap(project: AnalysisProject, generatedAt: strin
   }));
   tags.sort((a, b) => a.tag.localeCompare(b.tag, 'en'));
   const result: NexusenaTagMapV1 = {
-    schema: NEXUS_TAG_MAP_SCHEMA,
+    schema: NEXUSENA_TAG_MAP_SCHEMA,
     version: 1,
     mode: 'read-only',
     evidence: 'local-human-reviewed-concept',

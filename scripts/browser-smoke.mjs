@@ -238,13 +238,13 @@ try {
   const tagPromise = page.waitForEvent('download');
   await tagMap.click();
   const tagDownload = await tagPromise;
-  if (tagDownload.suggestedFilename() !== 'nexus-tag-map-v1.json') {
+  if (tagDownload.suggestedFilename() !== 'nexusena-tag-map-v1.json') {
     throw new Error('NEXUSENA contract download has the wrong filename.');
   }
   const mapText = await readFile(await tagDownload.path(), 'utf8');
   const map = JSON.parse(mapText);
   if (Buffer.byteLength(mapText) > 1024 * 1024 ||
-      map.schema !== 'nexus.industrial.tag-map.v1' ||
+      map.schema !== 'nexusena.industrial.tag-map.v1' ||
       map.mode !== 'read-only' || map.tags.length !== 1 ||
       map.tags[0].tag !== 'PT-101' || map.tags[0].signalType !== 'AI' ||
       map.source.product !== 'Vision2DCS' ||
