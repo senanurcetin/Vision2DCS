@@ -1,4 +1,4 @@
-# Vision2DCS — NEXUS Advanced Research-Demo Evidence Matrix
+# Vision2DCS — NEXUSENA Advanced Research-Demo Evidence Matrix
 
 **Engineering evidence baseline:** checked against GitHub `main` at `9a2e51757ce6a06643e1f460fe5678f9480c5f33` (21 October 2026); this document is an evidence register, not a claim that the branch will always remain at that commit.  
 **Scope:** Industrial automation **research and educational portfolio demo**, **not** a commercial product, validated engineering deliverable, plant controller or vendor-native import system.
@@ -24,15 +24,15 @@ This document separates **implemented software**, **tested behavior**, **measure
 
 | Capability | State | Evidence within repository | Boundary |
 |---|---|---|---|
-| Official NEXUS identity and responsive UI | **IMPLEMENTED; browser tested and captured** | `public/nexus-x.svg`, `index.css`, `App.tsx`; real `docs/assets/nexus-workspace-*.png`, `nexus-hmi-topology.png`, `nexus-training-lab.png`, `nexus-scan-stress.png` | Screenshot and smoke evidence is not a complete WCAG audit or a vendor/plant usability validation |
-| Real Chromium screenshot capture | **IMPLEMENTED; dedicated job passed** | `.github/workflows/nexus-readme-screenshots.yml`, `scripts/capture-readme.mjs` and committed `docs/assets/nexus-*.png` | Source-controlled synthetic examples only; no paid AI or observed plant signals |
+| Official NEXUSENA identity and responsive UI | **IMPLEMENTED; browser tested and captured** | `public/nexusena-x.svg`, `index.css`, `App.tsx`; real `docs/assets/nexusena-workspace-*.png`, `nexusena-hmi-topology.png`, `nexusena-training-lab.png`, `nexusena-scan-stress.png` | Screenshot and smoke evidence is not a complete WCAG audit or a vendor/plant usability validation |
+| Real Chromium screenshot capture | **IMPLEMENTED; dedicated job passed** | `.github/workflows/nexusena-readme-screenshots.yml`, `scripts/capture-readme.mjs` and committed `docs/assets/nexusena-*.png` | Source-controlled synthetic examples only; no paid AI or observed plant signals |
 | Offline sample P&IDs | **IMPLEMENTED; smoke tested** | `services/offlineDemo.ts`; `services/offlineDemo.test.ts` | All labels synthetic, unreviewed by default; no model extraction is implied |
 | Source-bounded project/backup lifecycle | **IMPLEMENTED; tested** | `services/projectStore.ts`, `services/projectBackup.ts` and tests | Local browser storage is not a secure enterprise or audited document vault |
 | Explicit local engineering review & revocation | **IMPLEMENTED; tested** | `services/reviewState.ts`, `services/conceptExportGate.ts`, browser export/review smoke | A local boolean is not a signed engineering approval |
 | Tag, signal and topology heuristics | **IMPLEMENTED; tested** | `services/tagParser.ts`, `services/signalTopology.ts`, `services/topologyLayout.ts`, tests | ISA-like naming *heuristics*, not full ISA-5.1 certification; one declared outgoing signal target per row |
 | Distinguish declared versus inferred HMI links | **IMPLEMENTED; tested** | `components/HmiReactFlowView.tsx`, `services/topologyLayout.ts`, `services/signalTopology.ts` | Gray inferred lines never count as diagram-grounded signal evidence; ambiguous declared links fail closed |
 | Conservative OT findings and BOM estimates | **IMPLEMENTED; tested** | `services/otSentinelService.ts`, `services/signalBlockAdvisory.ts`, `services/bomCost.ts` | Heuristic safety warnings and nonquoted cost estimates; no SIL, FMEA or vendor module verification |
-| Vendor-style CSV/XML and NEXUS read-only tag map | **IMPLEMENTED; browser-tested as concepts** | `services/exportService.ts`, `services/nexusTagMap.ts`, `services/nexusTagMapReader.ts` | Not validated against Siemens PCS 7 / ABB 800xA import schemas; [external evidence issue #2](https://github.com/senanurcetin/Vision2DCS/issues/2) |
+| Vendor-style CSV/XML and NEXUSENA read-only tag map | **IMPLEMENTED; browser-tested as concepts** | `services/exportService.ts`, `services/nexusenaTagMap.ts`, `services/nexusenaTagMapReader.ts` | Not validated against Siemens PCS 7 / ABB 800xA import schemas; [external evidence issue #2](https://github.com/senanurcetin/Vision2DCS/issues/2) |
 | Non-billable public demo and secured optional model route | **IMPLEMENTED; tested** | `server/api.ts`, `server/node.ts`, `server/operatorAccess.test.ts`, `App.tsx` | Token + per-process call budget is not internet identity federation or a financial provider spending cap |
 | Synthetic alarm/cause/effect teaching | **IMPLEMENTED; smoke tested** | `services/causeEffectDemo.ts`, `components/CauseEffectDemo.tsx` and tests | Arbitrary training thresholds, no process-dynamics solver, no PLC/DCS/actuator commands |
 | Accessible interaction | **PARTIALLY TESTED** | Native buttons/range/checkbox, aria labels, keyboard-driven Chromium smoke, reduced-motion styling | Screen-reader usability, WCAG contrast and cross-browser AT audit not independently performed |

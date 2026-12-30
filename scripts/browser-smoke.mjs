@@ -66,7 +66,7 @@ try {
   if (await sampleRows.first().locator('input').first().inputValue() !== 'FT-101') {
     throw new Error('Offline sample did not expose the labelled flow transmitter.');
   }
-  if (await page.getByRole('button', { name: 'NEXUS TAG MAP' }).isEnabled()) {
+  if (await page.getByRole('button', { name: 'NEXUSENA TAG MAP' }).isEnabled()) {
     throw new Error('Synthetic example must still require engineer review.');
   }
   await page.getByText('Local review: 0/5 tags').waitFor();
@@ -224,7 +224,7 @@ try {
   await tagInput.waitFor({ state: 'visible' });
   if (await tagInput.inputValue() !== 'PT-101') throw new Error('Synthetic tag was not loaded.');
 
-  const tagMap = page.getByRole('button', { name: 'NEXUS TAG MAP' });
+  const tagMap = page.getByRole('button', { name: 'NEXUSENA TAG MAP' });
   const undo = page.getByRole('button', { name: 'Undo instrument edit' });
   const redo = page.getByRole('button', { name: 'Redo instrument edit' });
   if (await tagMap.isEnabled()) throw new Error('Unreviewed concept export must be blocked.');
@@ -239,7 +239,7 @@ try {
   await tagMap.click();
   const tagDownload = await tagPromise;
   if (tagDownload.suggestedFilename() !== 'nexus-tag-map-v1.json') {
-    throw new Error('NEXUS contract download has the wrong filename.');
+    throw new Error('NEXUSENA contract download has the wrong filename.');
   }
   const mapText = await readFile(await tagDownload.path(), 'utf8');
   const map = JSON.parse(mapText);
@@ -309,7 +309,7 @@ try {
   for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: width === 375 ? 812 : 900 });
     await page.locator('header').waitFor({ state: 'visible' });
-    await page.screenshot({ path: output + '/nexus-' + width + '.png', animations: 'disabled' });
+    await page.screenshot({ path: output + '/nexusena-' + width + '.png', animations: 'disabled' });
   }
   // Distinct offline engineering example: same-origin image, 6 draft rows,
   // two declared connections and independent project history.
@@ -323,7 +323,7 @@ try {
     throw new Error('Tank-level scenario is not a separate six-tag engineering case.');
   }
   await page.getByText('Synthetic sample · 6 draft tags', { exact: false }).waitFor();
-  if (await page.getByRole('button', { name: 'NEXUS TAG MAP' }).isEnabled()) {
+  if (await page.getByRole('button', { name: 'NEXUSENA TAG MAP' }).isEnabled()) {
     throw new Error('Alternate demo must never inherit previous human review flags.');
   }
   if (await page.getByLabel('Signal target for LT-201').inputValue() !== 'LIC-201' ||
@@ -331,7 +331,7 @@ try {
     throw new Error('Alternate demo connections differ from the checked-in reference labels.');
   }
   if (apiRequests.length) throw new Error('Offline browser smoke unexpectedly called paid AI API routes.');
-  console.log('Chromium smoke PASS: both independent synthetic P&IDs, directed signal graph and CSV, session continuity, NEXUS/Siemens/ABB downloads, review gate and 375/768/1440 viewports.');
+  console.log('Chromium smoke PASS: both independent synthetic P&IDs, directed signal graph and CSV, session continuity, NEXUSENA/Siemens/ABB downloads, review gate and 375/768/1440 viewports.');
 } finally {
   await browser.close();
 }

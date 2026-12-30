@@ -1,4 +1,4 @@
-# Vision2DCS — NEXUS Scientific Evidence Boundary
+# Vision2DCS — NEXUSENA Scientific Evidence Boundary
 
 **Status (21 October 2026): synthetic drawing corpus; actual Tesseract tag-detection baseline measured; Gemini accuracy unmeasured.** Software tests, hand-labelled fixtures and browser exercises are not model-performance evidence.
 
@@ -97,7 +97,7 @@ simple alarm sequence; it is neither process dynamics nor a functional-safety
 or cause/effect matrix verification. No plant commands, actuator control,
 networked I/O, AI inference or paid model access are involved.
 
-## Local NEXUS research evidence visualization
+## Local NEXUSENA research evidence visualization
 
 The **Research Evidence** tab can render a separately saved, source-hashed v1/v2
 benchmark report without triggering any model inference. The same validator as
@@ -147,7 +147,7 @@ follows from these synthetic results. The 7-day artifact-retention setting means
 
 ## Seeded scan-noise and occlusion preview — not a scored benchmark
 
-The local NEXUS Scan Stress lab illustrates image information loss using a
+The local NEXUSENA Scan Stress lab illustrates image information loss using a
 seeded RGBA grayscale-speckle transform and bounded paper-mask occlusions.
 The pure deterministic implementation is unit-tested; the browser verifies
 pixel SHA-256 equality after repeating one seed and inequality with another.

@@ -1,4 +1,4 @@
-name: NEXUS README visual capture
+name: NEXUSENA README visual capture
 
 # For a future documentation update, dispatch manually on a docs/* branch.
 # This workflow is intentionally never self-triggered by its screenshot commits.
@@ -32,7 +32,7 @@ jobs:
         env:
           VITE_VISION2DCS_PUBLIC_DEMO: 'true'
         run: |
-          npm run dev -- --host 127.0.0.1 --port 4173 > /tmp/nexus-vision-vite.log 2>&1 &
+          npm run dev -- --host 127.0.0.1 --port 4173 > /tmp/nexusena-vision-vite.log 2>&1 &
           node -e 'let n=0;const poll=async()=>{try{const r=await fetch("http://127.0.0.1:4173/");if(r.ok)return process.exit(0)}catch{}if(++n>=90)process.exit(1);setTimeout(poll,1000)};poll()'
       - name: Capture current Chromium source-controlled synthetic scenarios
         env:
@@ -40,7 +40,7 @@ jobs:
         run: node scripts/capture-readme.mjs
       - name: Assert substantial captured PNG assets
         run: |
-          for file in             docs/assets/nexus-workspace-desktop.png             docs/assets/nexus-workspace-mobile.png             docs/assets/nexus-hmi-topology.png             docs/assets/nexus-training-lab.png             docs/assets/nexus-scan-stress.png
+          for file in             docs/assets/nexusena-workspace-desktop.png             docs/assets/nexusena-workspace-mobile.png             docs/assets/nexusena-hmi-topology.png             docs/assets/nexusena-training-lab.png             docs/assets/nexusena-scan-stress.png
           do
             test -s "$file"
             test $(stat -c%s "$file") -gt 10000
@@ -48,16 +48,16 @@ jobs:
       - name: Preserve visual proof of browser run
         uses: actions/upload-artifact@v7
         with:
-          name: nexus-vision2dcs-browser-captures
-          path: docs/assets/nexus-*.png
+          name: nexusena-vision2dcs-browser-captures
+          path: docs/assets/nexusena-*.png
           retention-days: 30
           if-no-files-found: error
       - name: Commit verified screenshots only to current documentation branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/assets/nexus-workspace-desktop.png docs/assets/nexus-workspace-mobile.png                   docs/assets/nexus-hmi-topology.png docs/assets/nexus-training-lab.png docs/assets/nexus-scan-stress.png
+          git add docs/assets/nexusena-workspace-desktop.png docs/assets/nexusena-workspace-mobile.png                   docs/assets/nexusena-hmi-topology.png docs/assets/nexusena-training-lab.png docs/assets/nexusena-scan-stress.png
           if ! git diff --cached --quiet; then
-            git commit -m "docs: capture current offline NEXUS browser screenshots"
+            git commit -m "docs: capture current offline NEXUSENA browser screenshots"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

@@ -97,7 +97,7 @@ describe('instrument review/export DOM acceptance', () => {
   it('keeps all concept export buttons disabled until explicit user review', async () => {
     harness.project = fixture([instrument]);
     await act(async () => root.render(<App />));
-    for (const label of ['SIEMENS PCS7', 'ABB 800xA', 'NEXUS TAG MAP']) {
+    for (const label of ['SIEMENS PCS7', 'ABB 800xA', 'NEXUSENA TAG MAP']) {
       expect(button(label).disabled, label).toBe(true);
     }
     expect(host.textContent).toContain('Explicit human review');
@@ -110,10 +110,10 @@ describe('instrument review/export DOM acceptance', () => {
     await act(async () => review('Mark PT-101 reviewed').click());
     expect(host.textContent).toContain('Local review: 1/1 tags');
     expect(host.textContent).toContain('Concept exports eligible');
-    for (const label of ['SIEMENS PCS7', 'ABB 800xA', 'NEXUS TAG MAP']) {
+    for (const label of ['SIEMENS PCS7', 'ABB 800xA', 'NEXUSENA TAG MAP']) {
       expect(button(label).disabled, label).toBe(false);
     }
-    await act(async () => button('NEXUS TAG MAP').click());
+    await act(async () => button('NEXUSENA TAG MAP').click());
     expect(harness.downloadText).toHaveBeenCalledTimes(1);
     const [body, filename, mime] = harness.downloadText.mock.calls[0];
     expect(filename).toBe('nexus-tag-map-v1.json');
@@ -124,7 +124,7 @@ describe('instrument review/export DOM acceptance', () => {
     });
 
     await act(async () => review('Revoke review of PT-101').click());
-    expect(button('NEXUS TAG MAP').disabled).toBe(true);
+    expect(button('NEXUSENA TAG MAP').disabled).toBe(true);
     expect(harness.downloadText).toHaveBeenCalledTimes(1);
   });
 
@@ -136,7 +136,7 @@ describe('instrument review/export DOM acceptance', () => {
     await act(async () => root.render(<App />));
     expect(button('SIEMENS PCS7').disabled).toBe(true);
     expect(button('ABB 800xA').disabled).toBe(true);
-    expect(button('NEXUS TAG MAP').disabled).toBe(true);
+    expect(button('NEXUSENA TAG MAP').disabled).toBe(true);
     expect(host.textContent).toContain('Duplicate instrument tag');
     expect(harness.downloadText).not.toHaveBeenCalled();
     expect(harness.csv).not.toHaveBeenCalled();
@@ -193,13 +193,13 @@ describe('instrument review/export DOM acceptance', () => {
     expect(harness.setAiAccessToken).not.toHaveBeenCalled();
   });
 
-  it('shows NEXUS branding and responsive engineering panels', async () => {
+  it('shows NEXUSENA branding and responsive engineering panels', async () => {
     harness.project = fixture([instrument]);
     await act(async () => root.render(<App />));
-    expect(host.querySelector<HTMLImageElement>('img[alt="NEXUS"]')?.getAttribute('src')).toBe('/nexus-wordmark.svg');
-    expect(host.querySelector<HTMLImageElement>('img[aria-hidden="true"]')?.getAttribute('src')).toBe('/nexus-x.svg');
-    expect(host.querySelector('header')?.className).toContain('nexus-app-header');
-    expect(host.querySelector('.nexus-engineering-panel')?.className).toContain('lg:w-1/2');
+    expect(host.querySelector<HTMLImageElement>('img[alt="NEXUSENA"]')?.getAttribute('src')).toBe('/nexusena-wordmark.svg');
+    expect(host.querySelector<HTMLImageElement>('img[aria-hidden="true"]')?.getAttribute('src')).toBe('/nexusena-x.svg');
+    expect(host.querySelector('header')?.className).toContain('nexusena-app-header');
+    expect(host.querySelector('.nexusena-engineering-panel')?.className).toContain('lg:w-1/2');
     expect(host.querySelector('button[aria-label="Undo instrument edit"]')).not.toBeNull();
     expect(host.querySelector('button[aria-label="Redo instrument edit"]')).not.toBeNull();
   });

@@ -1,4 +1,4 @@
 {
-  "name": "Vision2DCS — NEXUS Research Demo",
+  "name": "Vision2DCS — NEXUSENA Research Demo",
   "description": "Offline-first P&ID instrumentation and HMI research demonstration. Provides synthetic engineering exercises, guarded optional Gemini inference, reproducible OCR/tag benchmarks and human-reviewed conceptual exports; no certified PLC/DCS operation."
 }

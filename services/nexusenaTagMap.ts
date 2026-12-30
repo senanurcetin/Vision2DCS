@@ -12,7 +12,7 @@ const PROJECT_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const UNSAFE_TEXT = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/u;
 
 
-export interface NexusTagMapV1 {
+export interface NexusenaTagMapV1 {
   schema: typeof NEXUS_TAG_MAP_SCHEMA;
   version: 1;
   mode: 'read-only';
@@ -33,13 +33,13 @@ export interface NexusTagMapV1 {
  * drawing nor credentials, network connection details or vendor write commands.
  * The receiver must revalidate fields and treat the file as untrusted data.
  */
-export function buildReviewedTagMap(project: AnalysisProject, generatedAt: string): NexusTagMapV1 {
+export function buildReviewedTagMap(project: AnalysisProject, generatedAt: string): NexusenaTagMapV1 {
   if (!PROJECT_ID.test(project.id) || !project.name.trim() ||
       project.name.length > 500 || UNSAFE_TEXT.test(project.name)) {
     throw new Error('Tag-map export needs a valid project ID and a safe title of at most 500 characters.');
   }
   if (project.instruments.length > MAX_TAGS) {
-    throw new Error('NEXUS Tag Map v1 supports at most 2000 reviewed tags.');
+    throw new Error('NEXUSENA Tag Map v1 supports at most 2000 reviewed tags.');
   }
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(generatedAt) ||
       Number.isNaN(Date.parse(generatedAt)) ||
@@ -59,12 +59,12 @@ export function buildReviewedTagMap(project: AnalysisProject, generatedAt: strin
   const tags = project.instruments.map(item => ({
     tag: canonicalizeTag(item.tagName)!,
     description: item.description,
-    signalType: item.signalType as NexusTagMapV1['tags'][number]['signalType'],
-    pcs7BlockType: item.pcs7BlockType as NexusTagMapV1['tags'][number]['pcs7BlockType'],
+    signalType: item.signalType as NexusenaTagMapV1['tags'][number]['signalType'],
+    pcs7BlockType: item.pcs7BlockType as NexusenaTagMapV1['tags'][number]['pcs7BlockType'],
     engineeringUnits: item.engineeringUnits,
   }));
   tags.sort((a, b) => a.tag.localeCompare(b.tag, 'en'));
-  const result: NexusTagMapV1 = {
+  const result: NexusenaTagMapV1 = {
     schema: NEXUS_TAG_MAP_SCHEMA,
     version: 1,
     mode: 'read-only',
@@ -75,7 +75,7 @@ export function buildReviewedTagMap(project: AnalysisProject, generatedAt: strin
   };
   // Enforce the consumer's exact UTF-8 byte limit before presenting a download.
   if (new TextEncoder().encode(JSON.stringify(result)).byteLength > MAX_TAG_MAP_BYTES) {
-    throw new Error('NEXUS Tag Map v1 exceeds the 1 MiB receiver limit.');
+    throw new Error('NEXUSENA Tag Map v1 exceeds the 1 MiB receiver limit.');
   }
   return result;
 }

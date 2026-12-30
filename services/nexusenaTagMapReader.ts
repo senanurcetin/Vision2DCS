@@ -1,13 +1,13 @@
 import { canonicalizeTag, isValidIsaTag } from './tagParser';
-import type { NexusTagMapV1 } from './nexusTagMap';
-import { NEXUS_TAG_MAP_SCHEMA } from './nexusTagMap';
+import type { NexusenaTagMapV1 } from './nexusenaTagMap';
+import { NEXUS_TAG_MAP_SCHEMA } from './nexusenaTagMap';
 
 /**
- * An independent read-only parser for an exported NEXUS tag-map artifact.
+ * An independent read-only parser for an exported NEXUSENA tag-map artifact.
  * It verifies data shape, not signer identity or engineering certification.
  * Do not wire parsed entries to control writes or live plant assets.
  */
-export const MAX_NEXUS_TAG_MAP_BYTES = 1024 * 1024;
+export const MAX_NEXUSENA_TAG_MAP_BYTES = 1024 * 1024;
 const MAX_TAGS = 2000;
 const PROJECT_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const UNSAFE_TEXT = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/u;
@@ -27,21 +27,21 @@ const utcTimestamp = (value: unknown): value is string =>
   typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) &&
   !Number.isNaN(Date.parse(value)) && new Date(value).toISOString() === value;
 
-export const validateNexusTagMapV1 = (value: unknown): NexusTagMapV1 => {
+export const validateNexusenaTagMapV1 = (value: unknown): NexusenaTagMapV1 => {
   if (!record(value) || !exactKeys(value, ['schema', 'version', 'mode', 'evidence', 'generatedAt', 'source', 'tags']) ||
       value.schema !== NEXUS_TAG_MAP_SCHEMA || value.version !== 1 ||
       value.mode !== 'read-only' || value.evidence !== 'local-human-reviewed-concept' ||
       !utcTimestamp(value.generatedAt)) {
-    throw new Error('Unsupported or malformed read-only NEXUS Tag Map v1 envelope.');
+    throw new Error('Unsupported or malformed read-only NEXUSENA Tag Map v1 envelope.');
   }
   if (!record(value.source) || !exactKeys(value.source, ['product', 'projectId', 'projectTitle']) ||
       value.source.product !== 'Vision2DCS' ||
       typeof value.source.projectId !== 'string' || !PROJECT_ID.test(value.source.projectId) ||
       !safeText(value.source.projectTitle, 500, true)) {
-    throw new Error('Invalid NEXUS Tag Map origin or source metadata.');
+    throw new Error('Invalid NEXUSENA Tag Map origin or source metadata.');
   }
   if (!Array.isArray(value.tags) || value.tags.length === 0 || value.tags.length > MAX_TAGS) {
-    throw new Error('NEXUS Tag Map must contain between 1 and 2000 reviewed tags.');
+    throw new Error('NEXUSENA Tag Map must contain between 1 and 2000 reviewed tags.');
   }
 
   const seen = new Set<string>();
@@ -53,30 +53,30 @@ export const validateNexusTagMapV1 = (value: unknown): NexusTagMapV1 => {
         !safeText(item.description, 1000) || !safeText(item.engineeringUnits, 100) ||
         !ALLOWED_SIGNALS.has(item.signalType as string) ||
         !ALLOWED_BLOCKS.has(item.pcs7BlockType as string)) {
-      throw new Error('NEXUS Tag Map contains an invalid or unsupported reviewed tag row.');
+      throw new Error('NEXUSENA Tag Map contains an invalid or unsupported reviewed tag row.');
     }
-    if (seen.has(item.tag)) throw new Error('NEXUS Tag Map contains duplicate canonical instrument tags.');
+    if (seen.has(item.tag)) throw new Error('NEXUSENA Tag Map contains duplicate canonical instrument tags.');
     seen.add(item.tag);
   }
 
   // A parsed object supplied by a caller is also bounded before returning.
-  if (new TextEncoder().encode(JSON.stringify(value)).byteLength > MAX_NEXUS_TAG_MAP_BYTES) {
-    throw new Error('NEXUS Tag Map exceeds the 1 MiB limit.');
+  if (new TextEncoder().encode(JSON.stringify(value)).byteLength > MAX_NEXUSENA_TAG_MAP_BYTES) {
+    throw new Error('NEXUSENA Tag Map exceeds the 1 MiB limit.');
   }
-  return value as unknown as NexusTagMapV1;
+  return value as unknown as NexusenaTagMapV1;
 };
 
-export const parseNexusTagMapV1 = (json: string): NexusTagMapV1 => {
-  if (typeof json !== 'string' || new TextEncoder().encode(json).byteLength > MAX_NEXUS_TAG_MAP_BYTES) {
-    throw new Error('NEXUS Tag Map exceeds the 1 MiB limit.');
+export const parseNexusenaTagMapV1 = (json: string): NexusenaTagMapV1 => {
+  if (typeof json !== 'string' || new TextEncoder().encode(json).byteLength > MAX_NEXUSENA_TAG_MAP_BYTES) {
+    throw new Error('NEXUSENA Tag Map exceeds the 1 MiB limit.');
   }
   let parsed: unknown;
   try {
     parsed = JSON.parse(json);
   } catch {
-    throw new Error('NEXUS Tag Map is not valid JSON.');
+    throw new Error('NEXUSENA Tag Map is not valid JSON.');
   }
-  return validateNexusTagMapV1(parsed);
+  return validateNexusenaTagMapV1(parsed);
 };
 
 
@@ -85,11 +85,11 @@ export const parseNexusTagMapV1 = (json: string): NexusTagMapV1 => {
  * the final newline. A compact JSON that fits 1 MiB can exceed 1 MiB after
  * formatting; never offer a contract that the receiver will reject.
  */
-export const serializeNexusTagMapV1 = (value: NexusTagMapV1): string => {
-  validateNexusTagMapV1(value);
+export const serializeNexusenaTagMapV1 = (value: NexusenaTagMapV1): string => {
+  validateNexusenaTagMapV1(value);
   const text = JSON.stringify(value, null, 2) + '\n';
-  if (new TextEncoder().encode(text).byteLength > MAX_NEXUS_TAG_MAP_BYTES) {
-    throw new Error('Formatted NEXUS Tag Map v1 exceeds the 1 MiB receiver limit.');
+  if (new TextEncoder().encode(text).byteLength > MAX_NEXUSENA_TAG_MAP_BYTES) {
+    throw new Error('Formatted NEXUSENA Tag Map v1 exceeds the 1 MiB receiver limit.');
   }
   return text;
 };

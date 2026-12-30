@@ -27,7 +27,7 @@ function report(date: string, matched: number) {
 
 describe('source-hashed benchmark artifact persistence', () => {
   it('retains independent historical runs while atomically moving the latest pointer', async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), 'nexus-pid-report-'));
+    const dir = await mkdtemp(path.join(tmpdir(), 'nexusena-pid-report-'));
     directories.push(dir);
     const baseline = report('2026-10-17T10:00:00.000Z', 1);
     const candidate = report('2026-10-17T11:00:00.000Z', 2);
@@ -43,7 +43,7 @@ describe('source-hashed benchmark artifact persistence', () => {
   });
 
   it('refuses to overwrite identical historical evidence', async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), 'nexus-pid-report-'));
+    const dir = await mkdtemp(path.join(tmpdir(), 'nexusena-pid-report-'));
     directories.push(dir);
     const candidate = report('2026-10-17T10:00:00.000Z', 1);
     await saveBenchmarkReport(dir, candidate);
@@ -52,7 +52,7 @@ describe('source-hashed benchmark artifact persistence', () => {
   });
 
   it('rejects tampered summary before creating any history directory', async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), 'nexus-pid-report-'));
+    const dir = await mkdtemp(path.join(tmpdir(), 'nexusena-pid-report-'));
     directories.push(dir);
     const good = report('2026-10-17T10:00:00.000Z', 1);
     await expect(saveBenchmarkReport(dir, {

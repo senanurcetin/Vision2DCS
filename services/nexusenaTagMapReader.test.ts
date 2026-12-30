@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AnalysisProject, Instrument } from '../types';
-import { buildReviewedTagMap } from './nexusTagMap';
-import { parseNexusTagMapV1, serializeNexusTagMapV1, validateNexusTagMapV1, MAX_NEXUS_TAG_MAP_BYTES } from './nexusTagMapReader';
+import { buildReviewedTagMap } from './nexusenaTagMap';
+import { parseNexusenaTagMapV1, serializeNexusenaTagMapV1, validateNexusenaTagMapV1, MAX_NEXUSENA_TAG_MAP_BYTES } from './nexusenaTagMapReader';
 
 const sensor = (tagName: string): Instrument => ({
   id: tagName, tagName, equipmentType: 'Transmitter', signalType: 'AI', description: 'Feed measurement',
@@ -15,10 +15,10 @@ const source: AnalysisProject = {
 };
 const generated = () => buildReviewedTagMap(source, '2026-10-19T10:00:00.000Z');
 
-describe('read-only NEXUS Tag Map v1 input boundary', () => {
+describe('read-only NEXUSENA Tag Map v1 input boundary', () => {
   it('accepts the independently generated, source-hashed-free offline export', () => {
     const generatedMap = generated();
-    const parsed = parseNexusTagMapV1(serializeNexusTagMapV1(generatedMap));
+    const parsed = parseNexusenaTagMapV1(serializeNexusenaTagMapV1(generatedMap));
     expect(parsed).toEqual(generatedMap);
     expect(parsed.tags.map(row => row.tag)).toEqual(['PT-101', 'TT-102']);
     expect(JSON.stringify(parsed)).not.toContain('imageUrl');
@@ -33,12 +33,12 @@ describe('read-only NEXUS Tag Map v1 input boundary', () => {
       })),
     };
     const map = buildReviewedTagMap(many, '2026-10-19T10:00:00.000Z');
-    expect(new TextEncoder().encode(JSON.stringify(map)).byteLength).toBeLessThan(MAX_NEXUS_TAG_MAP_BYTES);
-    expect(() => serializeNexusTagMapV1(map)).toThrow('Formatted NEXUS Tag Map v1 exceeds');
-    const standard = serializeNexusTagMapV1(generated());
+    expect(new TextEncoder().encode(JSON.stringify(map)).byteLength).toBeLessThan(MAX_NEXUSENA_TAG_MAP_BYTES);
+    expect(() => serializeNexusenaTagMapV1(map)).toThrow('Formatted NEXUSENA Tag Map v1 exceeds');
+    const standard = serializeNexusenaTagMapV1(generated());
     expect(standard.endsWith('\n')).toBe(true);
-    expect(new TextEncoder().encode(standard).byteLength).toBeLessThanOrEqual(MAX_NEXUS_TAG_MAP_BYTES);
-    expect(parseNexusTagMapV1(standard)).toEqual(generated());
+    expect(new TextEncoder().encode(standard).byteLength).toBeLessThanOrEqual(MAX_NEXUSENA_TAG_MAP_BYTES);
+    expect(parseNexusenaTagMapV1(standard)).toEqual(generated());
   });
 
   it('refuses forged schema, mode, origin and unsupported fields', () => {
@@ -53,7 +53,7 @@ describe('read-only NEXUS Tag Map v1 input boundary', () => {
       { ...base, source: { ...base.source, projectId: '../../other' } },
       { ...base, source: { ...base.source, connectionString: 'private-plant' } },
     ]) {
-      expect(() => validateNexusTagMapV1(invalid)).toThrow();
+      expect(() => validateNexusenaTagMapV1(invalid)).toThrow();
     }
   });
 
@@ -70,20 +70,20 @@ describe('read-only NEXUS Tag Map v1 input boundary', () => {
       [{ ...base.tags[0], extra: 'injection' }],
       [],
     ]) {
-      expect(() => validateNexusTagMapV1({ ...base, tags: rows })).toThrow();
+      expect(() => validateNexusenaTagMapV1({ ...base, tags: rows })).toThrow();
     }
   });
 
   it('never accepts more than 2000 tags or a payload above one MiB', () => {
     const base = generated();
-    expect(() => validateNexusTagMapV1({ ...base, tags: Array(2001).fill(base.tags[0]) })).toThrow();
-    expect(() => parseNexusTagMapV1(' '.repeat(MAX_NEXUS_TAG_MAP_BYTES + 1))).toThrow('1 MiB');
+    expect(() => validateNexusenaTagMapV1({ ...base, tags: Array(2001).fill(base.tags[0]) })).toThrow();
+    expect(() => parseNexusenaTagMapV1(' '.repeat(MAX_NEXUSENA_TAG_MAP_BYTES + 1))).toThrow('1 MiB');
   });
 
   it('returns JSON errors rather than accepting partial or non-object sources', () => {
-    expect(() => parseNexusTagMapV1('{broken')).toThrow('not valid JSON');
-    expect(() => parseNexusTagMapV1('null')).toThrow('envelope');
-    expect(() => parseNexusTagMapV1('[]')).toThrow('envelope');
-    expect(() => parseNexusTagMapV1(JSON.stringify({ schema: 'unknown' }))).toThrow('envelope');
+    expect(() => parseNexusenaTagMapV1('{broken')).toThrow('not valid JSON');
+    expect(() => parseNexusenaTagMapV1('null')).toThrow('envelope');
+    expect(() => parseNexusenaTagMapV1('[]')).toThrow('envelope');
+    expect(() => parseNexusenaTagMapV1(JSON.stringify({ schema: 'unknown' }))).toThrow('envelope');
   });
 });

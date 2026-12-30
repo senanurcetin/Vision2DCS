@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AnalysisProject, Instrument } from '../types';
 import { applyInstrumentUpdate } from './reviewState';
 import { conceptExportBlockers } from './conceptExportGate';
-import { buildReviewedTagMap } from './nexusTagMap';
+import { buildReviewedTagMap } from './nexusenaTagMap';
 import { parseProjectBackup, serializeProject } from './projectBackup';
 
 const instrument: Instrument = {
